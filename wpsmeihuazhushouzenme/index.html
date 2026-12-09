@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wps美化助手怎么使用_排版设计与文档美化技巧_一键美化使用方法指南</title>
+<meta name="description" content="wps美化助手怎么使用？本文详解WPS美化助手的入口位置、一键美化、排版配色、图文混排与批量应用技巧，帮你快速做出专业美观的文档。">
+<meta name="keywords" content="wps美化助手怎么使用,WPS文档美化,一键美化,排版设计,文档配色,图文混排">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --main:#1f5f8b;
+  --main-dark:#123b58;
+  --accent:#e8863a;
+  --accent-soft:#fbe6d4;
+  --bg:#eef3f7;
+  --card:#ffffff;
+  --text:#22313d;
+  --muted:#5d7284;
+  --line:#d5e2ec;
+  --ok:#2f8f68;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(18,59,88,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--main);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline;outline:none}
+h1,h2,h3{line-height:1.35;color:var(--main-dark);margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,3.2vw,2.5rem)}
+h2{font-size:clamp(1.3rem,2.4vw,1.85rem)}
+h3{font-size:clamp(1.05rem,1.7vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 1.1rem}
+
+/* 顶部导航 */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.05rem;color:var(--main-dark);white-space:nowrap}
+.logo .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--main),var(--accent));display:inline-block;flex:0 0 auto}
+.logo span{letter-spacing:.5px}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--main-dark);
+  border-radius:9px;padding:.45rem .7rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:2px solid var(--accent)}
+.nav-links{display:flex;align-items:center;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav-links a{display:inline-block;padding:.5rem .75rem;border-radius:8px;font-size:.95rem;color:var(--muted);transition:.2s}
+.nav-links a:hover,.nav-links a:focus-visible,.nav-links a.active{background:var(--accent-soft);color:var(--main-dark);text-decoration:none}
+
+/* 首屏 */
+.hero{padding:2.6rem 0 2.2rem;background:linear-gradient(160deg,#e3eef6 0%,#f6f2ec 100%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.hero-badge{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--main);border-radius:999px;padding:.25rem .85rem;font-size:.82rem;margin-bottom:1rem}
+.hero p.lead{font-size:1.04rem;color:var(--muted);max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.3rem}
+.btn{
+  display:inline-block;border:0;cursor:pointer;font-size:.95rem;font-family:inherit;
+  padding:.72rem 1.3rem;border-radius:999px;transition:.2s;text-decoration:none;
+}
+.btn-primary{background:var(--main);color:#fff}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--main-dark);color:#fff;text-decoration:none}
+.btn-ghost{background:#fff;color:var(--main-dark);border:1px solid var(--line)}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--main);color:var(--main);text-decoration:none}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.hero-figure figcaption{font-size:.82rem;color:var(--muted);margin-top:.6rem;text-align:center}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.6rem}
+.hero-stats div strong{display:block;color:var(--main);font-size:1.4rem}
+.hero-stats div span{font-size:.84rem;color:var(--muted)}
+
+/* 通用区块 */
+section.block{padding:3rem 0}
+.section-head{max-width:44rem;margin-bottom:1.8rem}
+.section-head .kicker{color:var(--accent);font-weight:700;font-size:.84rem;letter-spacing:1.5px;text-transform:uppercase}
+.section-head p{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem align-items:start}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;box-shadow:0 2px 10px rgba(18,59,88,.05);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd3e4}
+.card h3{margin-bottom:.45rem}
+.card p{font-size:.95rem;color:var(--muted);margin-bottom:.6rem}
+.card .tag{display:inline-block;font-size:.76rem;background:var(--accent-soft);color:#a8551b;border-radius:999px;padding:.15rem .65rem;margin-bottom:.6rem}
+
+/* 步骤 */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+.step{
+  display:grid;grid-template-columns:56px 1fr;gap:1rem;align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;
+}
+.step-num{
+  width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--main),#2d80b8);
+  color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;
+}
+.step h3{margin-bottom:.3rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* 交互演示区 */
+.demo{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 2px 10px rgba(18,59,88,.05);
+}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+  padding:.38rem .95rem;font-size:.86rem;cursor:pointer;font-family:inherit;transition:.2s;
+}
+.chip:hover{border-color:var(--main);color:var(--main)}
+.chip.active{background:var(--main);border-color:var(--main);color:#fff}
+.search-box{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.search-box input{
+  flex:1 1 220px;padding:.62rem .9rem;border:1px solid var(--line);border-radius:9px;
+  font-size:.95rem;font-family:inherit;color:var(--text);background:#fbfdfe;
+}
+.search-box input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.palette-list{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:0;padding:0;list-style:none}
+.palette-item{
+  border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;background:#fbfdfe;
+  display:flex;align-items:center;gap:.8rem;transition:.2s;
+}
+.palette-item:hover{border-color:#bcd3e4;background:#fff}
+.swatches{display:flex;gap:.28rem;flex:0 0 auto}
+.swatches i{width:16px;height:16px;border-radius:4px;display:block;border:1px solid rgba(0,0,0,.05)}
+.palette-item strong{display:block;font-size:.92rem;color:var(--main-dark)}
+.palette-item small{color:var(--muted);font-size:.8rem}
+.empty-tip{color:var(--muted);font-size:.9rem;padding:.6rem 0}
+.fav-btn{
+  margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:8px;
+  padding:.3rem .7rem;font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit;transition:.2s;white-space:nowrap;
+}
+.fav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.fav-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:1rem;font-weight:600;
+  color:var(--main-dark);padding:1rem 1.1rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.faq-q .arw{transition:.25s;color:var(--accent);font-size:.9rem}
+.faq-item.open .faq-q .arw{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-a p{font-size:.95rem;color:var(--muted);margin:.2rem 0 1rem}
+
+/* 文章 */
+.article-body p{color:#2f4150}
+.article-figure{margin:0 0 1.2rem}
+.article-figure img{border-radius:var(--radius);aspect-ratio:16/10;object-fit:cover;box-shadow:var(--shadow)}
+.article-figure figcaption{font-size:.82rem;color:var(--muted);margin-top:.5rem}
+.quote{
+  border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;
+  padding:.9rem 1.1rem;margin:1.2rem 0;color:#7c4416;font-size:.95rem;
+}
+
+/* 评论/互动条 */
+.interact{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem;align-items:center}
+.pill-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;
+  font-size:.88rem;font-family:inherit;cursor:pointer;color:var(--muted);transition:.2s;display:inline-flex;align-items:center;gap:.4rem;
+}
+.pill-btn:hover{border-color:var(--main);color:var(--main)}
+.pill-btn.liked{background:var(--main);border-color:var(--main);color:#fff}
+.pill-btn.saved{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* 页脚 */
+footer{background:var(--main-dark);color:#c9dbe8;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer p,footer li{font-size:.88rem;color:#a9c4d6}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.45rem}
+footer a{color:#d7e7f2}
+footer a:hover{color:var(--accent)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#93b1c6;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* Toast & 回到顶部 */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);
+  background:var(--main-dark);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:120;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.to-top{
+  position:fixed;right:18px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  border:0;background:var(--main);color:#fff;font-size:1.1rem;cursor:pointer;z-index:100;
+  opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--accent)}
+
+@media (max-width:1024px){
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;
+    padding:.6rem 1rem 1rem;gap:.15rem;box-shadow:var(--shadow);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .6rem}
+  .nav-inner{position:relative}
+  .grid3,.grid2{grid-template-columns:1fr}
+  .palette-list{grid-template-columns:1fr}
+  .step{grid-template-columns:44px 1fr}
+  .step-num{width:40px;height:40px;font-size:1rem;border-radius:10px}
+  .foot-grid{grid-template-columns:1fr}
+  section.block{padding:2.2rem 0}
+  .hero{padding:1.8rem 0 1.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="返回首页"><span class="dot" aria-hidden="true"></span><span>wps美化助手怎么使用</span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ 目录</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#intro">功能概览</a></li>
+      <li><a href="#steps">使用步骤</a></li>
+      <li><a href="#palette">配色方案</a></li>
+      <li><a href="#skills">实战技巧</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#guide">深度解析</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge">文档排版 · 一键美化 · 实用指南</span>
+        <h1>wps美化助手怎么使用：从入门到熟练的文档美化指南</h1>
+        <p class="lead">很多人第一次打开美化助手时都会问一句“wps美化助手怎么使用”。它并不是一个需要复杂设置的专业插件，而是嵌在 WPS 里的排版快捷入口：选好模板、套用配色、微调细节，一份原本朴素的文档就能在三五分钟内变得干净利落。下面这份指南按真实操作顺序拆解，帮助你快速掌握核心方法。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#steps">查看使用步骤</a>
+          <a class="btn btn-ghost" href="#palette">浏览配色方案</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>3 步</strong><span>完成一次基础美化</span></div>
+          <div><strong>12 组</strong><span>常用场景配色示例</span></div>
+          <div><strong>8 条</strong><span>高频问题解答</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70" alt="在笔记本电脑上使用WPS美化助手进行文档排版与配色调整的工作场景" loading="lazy" width="900" height="675">
+        <figcaption>从模板选择到细节微调，wps美化助手的操作逻辑并不复杂</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 功能概览 -->
+  <section class="block" id="intro">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Function Overview</div>
+        <h2>美化助手到底能做什么</h2>
+        <p>理解功能边界，是弄清 wps美化助手怎么使用的第一步。它主要围绕版式、配色、间距和图形元素做统一处理，而不是替代人工做内容策划。把它当成一位懂排版的设计助理，用起来会顺手很多。</p>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <span class="tag">版式套用</span>
+          <h3>模板与版式一键应用</h3>
+          <p>内置报告、方案、通知、简历等分类模板，选中后自动套用字号层级、行距与段落间距，省去逐行调整的麻烦。</p>
+        </article>
+        <article class="card">
+          <span class="tag">配色规范</span>
+          <h3>主题色统一替换</h3>
+          <p>按文档主题切换主色与辅助色，标题、强调块、图形会自动跟着变化，避免一份文档里出现七八种颜色。</p>
+        </article>
+        <article class="card">
+          <span class="tag">图文处理</span>
+          <h3>图片与图文混排优化</h3>
+          <p>对插入的图片统一圆角、阴影与对齐方式，让图片在页面上有着落的“容器感”，而不是随手贴上去。</p>
+        </article>
+        <article class="card">
+          <span class="tag">细节修饰</span>
+          <h3>分隔线与强调样式</h3>
+          <p>为章节标题添加细线、色块或编号样式，让阅读节奏更清晰，翻页时更容易定位内容层级。</p>
+        </article>
+        <article class="card">
+          <span class="tag">批量处理</span>
+          <h3>多页文档统一风格</h3>
+          <p>长文档中反复出现的标题格式、表格样式可以一次性统一，减少前后页面风格不一致的情况。</p>
+        </article>
+        <article class="card">
+          <span class="tag">导出适配</span>
+          <h3>兼顾打印与屏幕阅读</h3>
+          <p>美化后的排版同时考虑打印墨量与屏幕对比度，导出 PDF 或直接分享时观感更稳定。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用步骤 -->
+  <section class="block" id="steps" style="background:#e7f0f6">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Step By Step</div>
+        <h2>wps美化助手怎么使用：三步上手流程</h2>
+        <p>真正的操作并不需要看说明书。按下面三步走一遍，你会发现这个工具的门槛比想象中低。第一次使用建议用一份两页左右的文档练手，熟悉按钮位置后再处理长文档。</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-num" aria-hidden="true">01</div>
+          <div>
+            <h3>打开文档并找到美化入口</h3>
+            <p>在 WPS 中打开需要处理的文档，于顶部功能区找到美化相关按钮，点击后在右侧或弹窗中出现面板。若当前版本未显示入口，可在应用中心搜索“美化助手”后启用。入口位置会随版本略有差异，但大多集中在“开始”或“会员/工具”分组中。</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num" aria-hidden="true">02</div>
+          <div>
+            <h3>选择模板并确认应用范围</h3>
+            <p>在面板中按文档类型筛选模板，例如工作总结、项目方案、活动通知。选中模板后先看预览，确认标题层级、字号与间距是否符合预期。注意选择“全文应用”还是“当前页应用”，长文档建议先在一个章节试效果。</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num" aria-hidden="true">03</div>
+          <div>
+            <h3>微调配色与细节后保存</h3>
+            <p>模板只是起点，真正的质感来自微调。调整主题色使其接近品牌主色，检查图片是否溢出、表格是否被挤压、段落首行缩进是否统一。确认无误后保存，并通过导出预览查看分页效果，避免文字被孤立在页面底部。</p>
+          </div>
+        </li>
+      </ol>
+      <div class="interact">
+        <button class="pill-btn" id="likeBtn" aria-pressed="false">👍 有用 <span id="likeCount">128</span></button>
+        <button class="pill-btn" id="saveBtn" aria-pressed="false">☆ 收藏指南</button>
+        <button class="pill-btn" id="copyBtn">🔗 复制本页链接</button>
+        <button class="pill-btn" id="shareBtn">📤 分享提示</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 配色方案（筛选中） -->
+  <section class="block" id="palette">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Palette Picker</div>
+        <h2>常见场景配色参考</h2>
+        <p>配色是美化过程中最容易拉开差距的一环。下面的方案按使用场景分类，可结合搜索框与标签快速筛选，找到适合自己文档的主色组合。点击右侧收藏按钮可以标记备选方案。</p>
+      </div>
+      <div class="demo">
+        <div class="search-box">
+          <input type="search" id="paletteSearch" placeholder="搜索配色方案，例如：报告、简历、商务" aria-label="搜索配色方案">
+        </div>
+        <div class="filter-bar" id="filterBar" role="group" aria-label="配色方案标签筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="商务">商务</button>
+          <button class="chip" data-cat="教育">教育</button>
+          <button class="chip" data-cat="创意">创意</button>
+          <button class="chip" data-cat="简约">简约</button>
+        </div>
+        <ul class="palette-list" id="paletteList">
+          <li class="palette-item" data-cat="商务" data-name="深海商务 深蓝灰 沉稳报告">
+            <div class="swatches"><i style="background:#1f5f8b"></i><i style="background:#2d80b8"></i><i style="background:#e8863a"></i><i style="background:#f2f5f8"></i></div>
+            <div><strong>深海商务</strong><small>适合年度总结、项目汇报</small></div>
+            <button class="fav-btn" aria-pressed="false">收藏</button>
+          </li>
+          <li class="palette-item" data-cat="教育" data-name="青禾课堂 青绿 教学讲义">
+            <div class="swatches"><i style="background:#2f8f68"></i><i style="background:#5fb28d"></i><i style="background:#f4c95d"></i><i style="background:#f7faf8"></i></div>
+            <div><strong>青禾课堂</strong><small>适合教学讲义、培训材料</small></div>
+            <button class="fav-btn" aria-pressed="false">收藏</button>
+          </li>
+          <li class="palette-item" data-cat="创意" data-name="暮橙创意 橙色 品牌提案">
+            <div class="swatches"><i style="background:#e8863a"></i><i style="background:#d4622a"></i><i style="background:#1f5f8b"></i><i style="background:#fdf6f1"></i></div>
+            <div><strong>暮橙创意</strong><small>适合品牌提案、活动策划</small></div>
+            <button class="fav-btn" aria-pressed="false">收藏</button>
+          </li>
+          <li class="palette-item" data-cat="简约" data-name="云白简约 灰蓝 简历通知">
+            <div class="swatches"><i style="background:#5d7284"></i><i style="background:#9fb3c2"></i><i style="background:#e8863a"></i><i style="background:#fbfcfd"></i></div>
+            <div><strong>云白简约</strong><small>适合简历、通知与制度文件</small></div>
+            <button class="fav-btn" aria-pressed="false">收藏</button>
+          </li>
+          <li class="palette-item" data-cat="商务" data-name="岩青报告 青灰 数据分析">
+            <div class="swatches"><i style="background:#3e5c6b"></i><i style="background:#6f8e9e"></i><i style="background:#c9a227"></i><i style="background:#f2f6f7"></i></div>
+            <div><strong>岩青报告</strong><small>适合数据分析与调研文档</small></div>
+            <button class="fav-btn" aria-pressed="false">收藏</button>
+          </li>
+          <li class="palette-item" data-cat="教育" data-name="墨蓝讲义 深蓝 课程笔记">
+            <div class="swatches"><i style="background:#123b58"></i><i style="background:#2d80b8"></i><i style="background:#8ec6e6"></i><i style="background:#f5f9fc"></i></div>
+            <div><strong>墨蓝讲义</strong><small>适合课程笔记与学术摘要</small></div>
+            <button class="fav-btn" aria-pressed="false">收藏</button>
+          </li>
+        </ul>
+        <p class="empty-tip" id="emptyTip" hidden>没有匹配的配色方案，换个关键词试试。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 实战技巧 -->
+  <section class="block" id="skills" style="background:#e7f0f6">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Practical Skills</div>
+        <h2>让美化效果更耐看的四个技巧</h2>
+        <p>掌握基础操作之后，差距往往体现在细节判断上。以下技巧来自日常文档处理经验，能帮助你在使用美化助手时少走弯路。</p>
+      </div>
+      <div class="grid2">
+        <article class="card">
+          <h3>先定内容结构，再套模板</h3>
+          <p>模板解决的是视觉问题，逻辑混乱的内容套上模板依然难读。建议先完成标题分级与段落分组，再用美化助手统一视觉，这样模板中的版式才能真正对应内容层级。</p>
+        </article>
+        <article class="card">
+          <h3>主色不超过三种</h3>
+          <p>一份文档中主色、辅助色与强调色保持克制，标题用主色、强调用辅助色、正文保持中性色，阅读负担会明显下降。美化助手的主题色替换可以快速完成这一步。</p>
+        </article>
+        <article class="card">
+          <h3>行距与留白比装饰重要</h3>
+          <p>很多文档看起来拥挤，问题不在颜色而在间距。适当增加段前段后距离与页边距，让文字有呼吸感，往往比加边框和底纹更有效。</p>
+        </article>
+        <article class="card">
+          <h3>图片统一尺寸与对齐</h3>
+          <p>插入多张图片时，统一切片比例与对齐基准线。美化助手的图片处理能自动补齐圆角与阴影，但图片本身的长宽比例仍需手动检查，避免拉伸变形。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">FAQ</div>
+        <h2>关于wps美化助手怎么使用的常见问题</h2>
+        <p>整理读者最常问的几类问题，点击标题即可展开查看说明。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">美化助手入口找不到怎么办？<span class="arw" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>入口位置会随 WPS 版本与设备类型变化。可以先在功能区“开始”分组里查找，若没有显示，尝试在应用中心或工具栏搜索“美化”关键词。部分功能需要登录账号后才能使用，未登录状态下入口可能被隐藏。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">套用模板后原有格式乱了怎么恢复？<span class="arw" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>应用模板前建议先另存一份副本。如果已经套用，可以通过撤销操作回退，或重新应用“清除格式”后再手动设置标题层级。长文档建议按章节分批应用，便于逐段检查。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">美化后的文档打印效果会变差吗？<span class="arw" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>一般不会。配色方案会兼顾打印对比度，但大面积深色底纹会增加墨量。若主要用于打印，建议选择浅色系方案，并在导出前查看打印预览，确认边缘没有被裁切。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">能否只美化部分页面？<span class="arw" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>可以。在应用模板时选择当前页或选中内容，就能控制作用范围。适合封面与正文采用不同风格的情况，但要注意页面之间的过渡是否自然，避免风格割裂。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">表格和图表也会一起被美化吗？<span class="arw" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>表格的边框、表头底色与文字对齐通常会被统一处理。图表则需要单独检查配色是否与文档主色协调，必要时在图表设置中手动替换颜色，保证整体一致。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么预览效果和实际应用后有差异？<span class="arw" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>预览通常基于当前页面内容生成，而全文应用会考虑段落合并、分页与图片占位等因素。遇到差异时，重点检查图片尺寸与长段落，这两类内容最容易引起版式偏移。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 深度解析 -->
+  <section class="block" id="guide" style="background:#e7f0f6">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">In Depth</div>
+        <h2>从排版逻辑理解美化助手</h2>
+        <p>工具只是手段，理解背后的排版原则，才能真正回答“wps美化助手怎么使用”这个问题。下面从版式、色彩与阅读节奏三个角度展开。</p>
+      </div>
+      <div class="grid2">
+        <div class="article-body">
+          <figure class="article-figure">
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=70" alt="桌面上的文档与笔，展示WPS文档美化前后的排版对比思路" loading="lazy" width="800" height="500">
+            <figcaption>结构清晰的文档，美化只是最后一步加分项</figcaption>
+          </figure>
+          <p>排版的核心是建立层级。读者打开文档的第一眼，会先扫描标题，再决定是否继续阅读。美化助手提供的标题样式，本质上是在帮你建立“一级标题—二级标题—正文”的视觉梯度。字号差、颜色差与间距差共同构成这种梯度，三者缺一不可。</p>
+          <p>色彩方面，主题色的作用不是让页面变花，而是让相关内容产生归属感。同一章节下的图表、强调块使用同一主色，读者在翻页时就能形成心理上的内容分组。这也是为什么建议主色控制在两到三种之间。</p>
+          <div class="quote">把美化助手当作“排版检查表”：它负责提醒你间距是否统一、标题是否分级、配色是否收敛，最终判断仍要由你完成。</div>
+          <p>阅读节奏则体现在段落长度与留白上。过长的段落会让屏幕阅读变得吃力，适当的段间距能帮助视线定位。美化助手在应用版式时会调整行距与段距，但段落本身的内容切分仍需要作者自己把控。</p>
+          <p>最后是图文关系。图片不是装饰品，它应该出现在需要说明的位置，并与上下文产生呼应。统一图片比例、对齐方式和圆角风格，能让图文混排看起来更像一份完整的作品，而不是素材的堆叠。</p>
+        </div>
+        <div>
+          <article class="card" style="margin-bottom:1.2rem">
+            <h3>排版检查清单</h3>
+            <p>① 标题是否只有一套层级样式；② 正文行距是否一致；③ 图片是否全部对齐；④ 强调色是否超过三种；⑤ 页边距是否统一；⑥ 导出后分页是否合理。</p>
+          </article>
+          <article class="card" style="margin-bottom:1.2rem">
+            <h3>适用文档类型</h3>
+            <p>工作总结、项目方案、教学讲义、活动通知、个人简历、调研报告。不同类型对配色与版式的偏好不同，套用模板后仍需按用途调整。</p>
+          </article>
+          <article class="card">
+            <h3>编辑器小建议</h3>
+            <p>长文档建议先设置样式再录入内容，避免边写边改格式；多人协作时统一使用同一套主题色，可减少合并后的格式冲突。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>wps美化助手怎么使用</h3>
+        <p>一个专注于文档排版与视觉优化的实用指南站，围绕 wps美化助手怎么使用、文档美化技巧与配色方案持续更新内容，帮助你把普通文档整理得更专业、更易读。</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#intro">功能概览</a></li>
+          <li><a href="#steps">使用步骤</a></li>
+          <li><a href="#palette">配色方案</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#guide">排版逻辑解析</a></li>
+          <li><a href="#skills">实战技巧</a></li>
+          <li><a href="#palette">主题色搭配</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 wps美化助手怎么使用 · 文档美化实用指南</span>
+      <span>内容仅供学习参考</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"wps美化助手怎么使用",
+  "url":"https://example.com/wps-meihua-zhushou",
+  "description":"wps美化助手怎么使用？详解入口位置、一键美化、配色与排版技巧，帮助快速完成WPS文档美化。",
+  "inLanguage":"zh-CN",
+  "publisher":{"@type":"Organization","name":"文档美化实用指南"}
+}
+</script>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var navLinks=document.getElementById('navLinks');
+  navToggle.addEventListener('click',function(){
+    var open=navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕ 收起':'☰ 目录';
+  });
+  navLinks.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰ 目录';
+    }
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  var liked=false;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    var n=parseInt(likeCount.textContent,10);
+    likeCount.textContent=liked?n+1:n-1;
+    likeBtn.classList.toggle('liked',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    showToast(liked?'感谢点赞，已记录你的支持':'已取消点赞');
+  });
+
+  var saveBtn=document.getElementById('saveBtn');
+  var saved=false;
+  saveBtn.addEventListener('click',function(){
+    saved=!saved;
+    saveBtn.classList.toggle('saved',saved);
+    saveBtn.setAttribute('aria-pressed',saved?'true':'false');
+    saveBtn.textContent=saved?'★ 已收藏':'☆ 收藏指南';
+    showToast(saved?'已收藏本指南':'已取消收藏');
+  });
+
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);
+      showToast('链接已复制到剪贴板');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');},fallback);
+    }else{fallback();}
+  });
+
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    showToast('可复制链接后分享给同事一起学习');
+  });
+
+  var items=Array.prototype.slice.call(document.querySelectorAll('.palette-item'));
+  var searchInput=document.getElementById('paletteSearch');
+  var filterBar=document.getElementById('filterBar');
+  var emptyTip=document.getElementById('emptyTip');
+  var currentCat='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    items.forEach(function(it){
+      var cat=it.getAttribute('data-cat');
+      var text=(it.getAttribute('data-name')+' '+it.textContent).toLowerCase();
+      var okCat=(currentCat==='all'||cat===currentCat);
+      var okText=(!q||text.indexOf(q)>-1);
+      var show=okCat&&okText;
+      it.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    emptyTip.hidden=visible>0;
+  }
+
+  filterBar.addEventListener('click',function(e){
+    var btn=e.target.closest('.chip');
+    if(!btn)return;
+    Array.prototype.forEach.call(filterBar.querySelectorAll('.chip'),function(c){c.classList.remove('active');});
+    btn.classList.add('active');
+    currentCat=btn.getAttribute('data-cat');
+    applyFilter();
+  });
+
+  searchInput.addEventListener('input',applyFilter);
+
+  items.forEach(function(it){
+    var btn=it.querySelector('.fav-btn');
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      btn.textContent=on?'已收藏':'收藏';
+      showToast(on?'已收藏该配色方案':'已取消收藏');
+    });
+  });
+
+  var faqItems=document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    var a=item.querySelector('.faq-a');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+      a.style.maxHeight=open?(a.scrollHeight+20)+'px':'0px';
+    });
+  });
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>500){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  var sections=document.querySelectorAll('main section[id]');
+  var navAnchors=document.querySelectorAll('.nav-links a');
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        navAnchors.forEach(function(a){
+          a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id);
+        });
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px'});
+  sections.forEach(function(s){observer.observe(s);});
+})();
+</script>
+</body>
+</html>
